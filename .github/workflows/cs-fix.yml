@@ -7,10 +7,11 @@ on:  # yamllint disable-line rule:truthy
 
 name: Fix Code Style
 
+permissions:
+  contents: write
+
 jobs:
   cs-fix:
-    permissions:
-      contents: write
     uses: spiral/gh-actions/.github/workflows/cs-fix.yml@master
     with:
       php: >-
