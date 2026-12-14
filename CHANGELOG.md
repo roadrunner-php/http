@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.2](https://github.com/roadrunner-php/http/compare/v4.2.1...v4.2.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* skip header names outside [A-Za-z0-9-] in server params ([#51](https://github.com/roadrunner-php/http/issues/51)) ([5a05d27](https://github.com/roadrunner-php/http/commit/5a05d271241e1f70672339842f231384e6f6ad2a))
+
 ## [4.2.1](https://github.com/roadrunner-php/http/compare/v4.2.0...v4.2.1) (2026-10-19)
 
 
