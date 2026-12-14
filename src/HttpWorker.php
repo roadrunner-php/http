@@ -26,9 +26,9 @@ use Spiral\RoadRunner\WorkerInterface;
  *      protocol:   non-empty-string,
  *      method:     non-empty-string,
  *      uri:        string,
- *      attributes: AttributesList,
- *      headers:    HeadersList,
- *      cookies:    CookiesList,
+ *      attributes?: AttributesList,
+ *      headers?:    HeadersList,
+ *      cookies?:    CookiesList,
  *      uploads:    UploadedFilesList|null,
  *      rawQuery:   string,
  *      parsed:     bool
