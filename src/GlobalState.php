@@ -36,6 +36,11 @@ final class GlobalState
         $server['HTTP_USER_AGENT'] = '';
 
         foreach ($request->headers as $key => $value) {
+            // Skip header names that do not map to a CGI variable, as Apache does.
+            if (\preg_match('/[^A-Za-z0-9-]/', (string) $key) === 1) {
+                continue;
+            }
+
             $key = \strtoupper(\str_replace('-', '_', $key));
 
             if ($key == 'CONTENT_TYPE' || $key == 'CONTENT_LENGTH') {
