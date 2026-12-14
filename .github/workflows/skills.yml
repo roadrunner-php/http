@@ -1,0 +1,59 @@
+---
+
+name: 🧠 Skills
+
+on:  # yamllint disable-line rule:truthy
+  pull_request:
+    paths:
+      - 'skills.json'
+      - 'composer.json'
+      - 'vendor-bin/psalm/skills.json'
+      - 'vendor-bin/psalm/composer.json'
+      - '.github/workflows/skills.yml'
+  push:
+    branches: [4.x]
+    paths:
+      - 'skills.json'
+      - 'composer.json'
+      - 'vendor-bin/psalm/skills.json'
+      - 'vendor-bin/psalm/composer.json'
+      - '.github/workflows/skills.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    timeout-minutes: 4
+    runs-on: ubuntu-latest
+    name: Validate skills
+    steps:
+      - name: 📦 Check out the codebase
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: 🛠️ Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          coverage: none
+
+      - name: 📥 Install dependencies with composer
+        uses: ramsey/composer-install@v4
+        with:
+          dependency-versions: highest
+
+      # llm/skills skips auto-sync on CI, so the Psalm skills are synced explicitly.
+      - name: 📥 Install Psalm skills
+        run: |
+          composer bin psalm install --no-interaction --no-progress
+          composer bin psalm skills:update --no-interaction
+
+      # Fails on errors only; warnings are reported without failing the run.
+      - name: 🧠 Validate skills
+        run: composer skills:validate --ansi
