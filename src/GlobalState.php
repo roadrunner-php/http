@@ -44,7 +44,14 @@ final class GlobalState
         }
         foreach ($request->headers as $key => $value) {
             // A numeric header name is an int key, which strict types reject in str_replace().
-            $key = \strtoupper(\str_replace('-', '_', (string) $key));
+            $key = (string) $key;
+
+            // Skip header names that do not map to a CGI variable, as Apache does.
+            if (\preg_match('/[^A-Za-z0-9-]/', $key) === 1) {
+                continue;
+            }
+
+            $key = \strtoupper(\str_replace('-', '_', $key));
 
             if ($key == 'CONTENT_TYPE' || $key == 'CONTENT_LENGTH') {
                 $server[$key] = \implode(', ', $value);
