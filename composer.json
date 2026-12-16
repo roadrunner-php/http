@@ -71,6 +71,7 @@
         "spiral/code-style": "^2.3.1",
         "spiral/dumper": "^3.3",
         "symfony/process": "^6.2 || ^7.0",
+        "testo/bridge-infection": "^0.1.9",
         "testo/bridge-mockery": "^0.1.2",
         "testo/testo": "^0.10.55"
     },
@@ -113,6 +114,18 @@
         "psalm": "psalm -c vendor-bin/psalm/psalm.xml",
         "psalm:baseline": "psalm -c vendor-bin/psalm/psalm.xml --set-baseline=vendor-bin/psalm/psalm-baseline.xml",
         "psalm:ci": "psalm -c vendor-bin/psalm/psalm.xml --output-format=github --shepherd --show-info=false --stats --threads=4",
+        "infect": [
+            "@putenv XDEBUG_MODE=coverage",
+            "infection --threads=max --min-msi=90 --min-covered-msi=90"
+        ],
+        "infect:ci": [
+            "@putenv XDEBUG_MODE=coverage",
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=90 --min-covered-msi=90"
+        ],
+        "infect:ci-diff": [
+            "@putenv XDEBUG_MODE=coverage",
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=90 --min-covered-msi=90 --git-diff-lines --ignore-msi-with-no-mutations"
+        ],
         "test": "testo",
         "test:cc": [
             "@putenv XDEBUG_MODE=coverage",
