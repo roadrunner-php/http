@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.2.3](https://github.com/roadrunner-php/http/compare/v4.2.2...v4.2.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* **psalm:** mark optional request context keys as optional ([#54](https://github.com/roadrunner-php/http/issues/54)) ([f744f5d](https://github.com/roadrunner-php/http/commit/f744f5d95b9d2f1cab4e8c473d303b73eedb3f88))
+
+
+### Documentation
+
+* add Codecov badge to README ([#56](https://github.com/roadrunner-php/http/issues/56)) ([f997e70](https://github.com/roadrunner-php/http/commit/f997e7053dc47125963a8f0567c343bd94798871))
+
 ## [4.2.2](https://github.com/roadrunner-php/http/compare/v4.2.1...v4.2.2) (2026-12-14)
 
 
